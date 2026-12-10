@@ -1,8 +1,9 @@
-
 import 'package:flutter/material.dart';
+
 import '../modelos/reporte.dart';
 import 'detalle.dart';
 import 'nuevo_reporte.dart';
+import 'ajustes.dart';
 
 class InicioScreen extends StatefulWidget {
   const InicioScreen({super.key});
@@ -59,9 +60,7 @@ class _InicioScreenState extends State<InicioScreen> {
   Future<void> abrirNuevoReporte() async {
     final nuevoReporte = await Navigator.push<Reporte>(
       context,
-      MaterialPageRoute(
-        builder: (context) => const NuevoReporteScreen(),
-      ),
+      MaterialPageRoute(builder: (context) => const NuevoReporteScreen()),
     );
 
     if (!mounted) return;
@@ -80,6 +79,18 @@ class _InicioScreenState extends State<InicioScreen> {
         title: const Text('Mi Colonia'),
         backgroundColor: Colors.green,
         foregroundColor: Colors.white,
+        actions: [
+          IconButton(
+            tooltip: 'Ajustes',
+            icon: const Icon(Icons.settings),
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => const AjustesScreen()),
+              );
+            },
+          ),
+        ],
       ),
       body: ListView.builder(
         padding: const EdgeInsets.all(12),
@@ -97,9 +108,7 @@ class _InicioScreenState extends State<InicioScreen> {
               ),
               title: Text(
                 reporte.categoria,
-                style: const TextStyle(
-                  fontWeight: FontWeight.bold,
-                ),
+                style: const TextStyle(fontWeight: FontWeight.bold),
               ),
               subtitle: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -108,9 +117,8 @@ class _InicioScreenState extends State<InicioScreen> {
                   const SizedBox(height: 8),
                   Chip(
                     label: Text(reporte.estado),
-                    backgroundColor:
-                        obtenerColorEstado(reporte.estado)
-                            .withValues(alpha: 0.15),
+                    backgroundColor: obtenerColorEstado(reporte.estado)
+                        .withValues(alpha: 0.15),
                     labelStyle: TextStyle(
                       color: obtenerColorEstado(reporte.estado),
                     ),
@@ -122,8 +130,7 @@ class _InicioScreenState extends State<InicioScreen> {
                 Navigator.push(
                   context,
                   MaterialPageRoute(
-                    builder: (context) =>
-                        DetalleScreen(reporte: reporte),
+                    builder: (context) => DetalleScreen(reporte: reporte),
                   ),
                 );
               },
